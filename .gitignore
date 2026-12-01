@@ -1,0 +1,30 @@
+# data & checkpoints
+data/
+*.h5
+*.pth.tar
+*.pth
+*.ckpt
+
+# logs & outputs
+log/
+logs/
+results/
+runs/
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# editors
+.idea/
+.vscode/
+*.swp
+
+# os
+.DS_Store
+Thumbs.db

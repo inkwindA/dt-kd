@@ -1,0 +1,59 @@
+data:
+    dataset: "HSI"
+    flag: "Pavia"
+    num_works: 0
+    data_dir: "./data/Pavia/Train_Pavia"
+    test_dir: "./data/Pavia/Test_Pavia"
+    path: "./log"
+    spectral_bands: 102
+    LR_size: 16
+    HR_size: 64
+    PAN_size: 64
+    augmentation: False
+    max_value: 8000
+    factor: 4,
+    optimal_lambda: 0.8
+    want_DHP_MS_HR: False
+    loss_type: "L1"
+    Normalized_L1: True
+    R: 10
+    G: 30
+    B: 60
+    conditional: True
+
+model:
+    model_name: "Three_Student_pavia_Finish_ch192_lr2e5_ts200k"
+    ch_s: 64
+    ch: 192              # student width (was 128)
+    teacher_ch: 128      # pretrained teachers keep their original width
+    image_size: 64
+    ch_mult: [1, 2, 3]
+    num_res_blocks: 2
+    num_pan_blocks: 1
+    dropout: 0.0
+    ema_rate: 0.999
+    ema: True
+    resamp_with_conv: True
+    conditional: True
+
+training:
+    patch_n: 16
+    batch_size: 4
+    n_epochs: 530          # 200k steps (378 steps/epoch)
+    n_iters: 2000000
+    snapshot_freq: 378         # every epoch
+    validation_freq: 378       # validate every epoch
+    student_total_steps: 200000    # matched to the actual training budget
+    early_stop_patience: 50    # 50 epochs without a real gain
+    early_stop_min_delta: 0.005
+
+sampling:
+    batch_size: 2
+    last_only: True
+
+optim:
+    weight_decay: 0.000
+    optimizer: "Adam"
+    lr: 0.00002                # restored to the paper value (was 1e-6)
+    amsgrad: False
+    eps: 0.00000001

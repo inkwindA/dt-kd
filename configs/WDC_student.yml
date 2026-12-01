@@ -1,0 +1,56 @@
+data:
+    dataset: "HSI"
+    flag: "WDC"
+    num_works: 0
+    data_dir: "./data/WDC/Train_WDC"
+#    valid_dir: "D:/hzt/pansharpening/data/data_WDC/Valid_WDC"
+    test_dir: "./data/WDC/Test_WDC"
+    path: "./log"
+    spectral_bands: 191
+    LR_size: 16
+    HR_size: 32
+    PAN_size: 64
+    augmentation: True
+    max_value: 8000
+    factor: 4,
+    optimal_lambda: 0.8
+    want_DHP_MS_HR: False
+    loss_type: "L1"
+    Normalized_L1: True
+    R: 20
+    G: 40
+    B: 60
+    conditional: True
+
+model:
+    model_name: "Three_Student_WDC_Finish_v3"
+    ch: 192
+    image_size: 64
+    ch_mult: [1, 2, 3]
+    num_res_blocks: 2
+    num_pan_blocks: 1
+    dropout: 0.0
+    ema_rate: 0.999
+    ema: True
+    resamp_with_conv: True
+    conditional: True
+
+training:
+    patch_n: 16
+    batch_size: 4
+    n_epochs: 2174         # upper bound (500k steps); early stopping ends it at convergence
+    n_iters: 2000000
+    snapshot_freq: 1000
+    validation_freq: 1000
+    student_total_steps: 500000    # ORIGINAL paper schedule (500k iterations)
+
+sampling:
+    batch_size: 3
+    last_only: True
+
+optim:
+    weight_decay: 0.000
+    optimizer: "Adam"
+    lr: 0.00002
+    amsgrad: False
+    eps: 0.00000001

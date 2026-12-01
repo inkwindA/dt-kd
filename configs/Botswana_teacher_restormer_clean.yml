@@ -1,0 +1,64 @@
+data:
+    dataset: "HSI"
+    flag: "Botswana4"
+    num_works: 0
+    data_dir: "./data/Botswana/Train_Botswana"
+    test_dir: "./data/Botswana/Test_Botswana"
+    path: "./log"
+    spectral_bands: 145
+    LR_size: 16
+    HR_size: 64
+    PAN_size: 64
+    augmentation: False
+    max_value: 7365
+    factor: 4,
+    optimal_lambda: 0.8
+    want_DHP_MS_HR: False
+    loss_type: "L1"
+    Normalized_L1: True
+    R: 29
+    G: 20
+    B: 12
+    conditional: True
+    use_clean_input: True
+
+model:
+    model_name: "Three_Teacher(clean)_Botswana_Restormer"
+    ch: 192
+    image_size: 64
+    ch_mult: [1, 2, 3]
+    num_res_blocks: 2
+    num_pan_blocks: 1
+    dropout: 0.0
+    ema_rate: 0.999
+    ema: True
+    resamp_with_conv: True
+    conditional: True
+
+
+diffusion:
+    beta_schedule: linear
+    beta_start: 0.0001
+    beta_end: 0.02
+    num_diffusion_timesteps: 1000
+
+training:
+    patch_n: 16
+    batch_size: 4
+    n_epochs: 502
+    n_iters: 2000000
+    snapshot_freq: 199
+    validation_freq: 199
+    early_stop_patience: 50
+    early_stop_min_delta: 0.005
+
+sampling:
+    batch_size: 1
+    last_only: True
+
+optim:
+    weight_decay: 0.000
+    optimizer: "Adam"
+    lr: 0.00002
+    amsgrad: False
+    eps: 0.00000001

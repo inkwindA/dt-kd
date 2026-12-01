@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------------------
+# DTNet (Three-stage teacher/student pansharpening + diffusion) dependencies
+#
+# Python: 3.10  (the original project's bytecode cache contains cpython-310 /
+#                cpython-38 / cpython-39 artefacts; 3.10 is the newest one)
+#
+# Install with:
+#   .venv/bin/python -m pip install -r requirements.txt
+#
+# NOTE: torch/torchvision CUDA wheels are NOT on the default PyPI mirror, so
+# they are installed separately from the official PyTorch wheel index:
+#   .venv/bin/python -m pip install torch==2.1.1 torchvision==0.16.1 \
+#       --index-url https://download.pytorch.org/whl/cu121
+# ---------------------------------------------------------------------------
+
+# --- deep learning -------------------------------------------------------
+# Installed from https://download.pytorch.org/whl/cu121 (CUDA 12.1 build).
+torch==2.1.1
+torchvision==0.16.1
+
+# --- numerical / scientific ----------------------------------------------
+numpy<2                 # torch 2.1.1 / torchvision 0.16.1 are NumPy-1.x builds
+scipy
+
+# --- remote sensing data I/O and image ops -------------------------------
+h5py                    # datasets/HSI.py reads .h5 (GT/LMS/MS/PAN)
+opencv-python-headless  # cv2, used inside the dataset loaders
+PyWavelets              # pywt, wavelet decomposition in utils/
+Pillow                  # PIL, imported by the dataset loaders
+
+# --- differentiable image ops --------------------------------------------
+# NOTE: kornia is unpinned on purpose. kornia>=0.7.2 requires torch>=2.0.0 and
+# recent releases require torch>=2.4; pip will therefore resolve to the newest
+# kornia that still supports torch 2.1.1.
+kornia
+
+# --- config / utilities --------------------------------------------------
+PyYAML                  # yaml.safe_load for configs/*.yml
+tqdm
+tensorboard             # tensorboard, used by trainer logging
